@@ -2,11 +2,11 @@
 
 class Ticket
 {
-    public int $id;
-    public string $title;
-    public string $description;
-    public string $priority;
-    public string $status;
+    private int $id;
+    private string $title;
+    private string $description;
+    private string $priority;
+    private string $status;
 
     public function __construct(
         int $id,
@@ -16,9 +16,62 @@ class Ticket
         string $status
     ) {
         $this->id = $id;
-        $this->title = $title;
         $this->description = $description;
-        $this->priority = $priority;
+        $this->changeTitle($title);
+        $this->changePriority($priority);
+
+        if (!in_array($status, ["ouvert", "en_cours", "ferme"], true)) {
+            throw new InvalidArgumentException("État invalide.");
+        }
         $this->status = $status;
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function getPriority(): string
+    {
+        return $this->priority;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function display(): void
+    {
+        echo "Ticket n°" . $this->id . " : " . $this->title . "\n";
+        echo "Description : " . $this->description . "\n";
+        echo "Priorité : " . $this->priority . "\n";
+        echo "État : " . $this->status . "\n";
+    }
+
+    public function changeTitle(string $newTitle): void
+    {
+        if (trim($newTitle) === "") {
+            throw new InvalidArgumentException("Le titre ne peut pas être vide.");
+        }
+        $this->title = $newTitle;
+    }
+
+    public function changePriority(string $priority): void
+    {
+        if (!in_array($priority, ["basse", "normale", "haute", "critique"], true)) {
+            throw new InvalidArgumentException("Priorité invalide.");
+        }
+        $this->priority = $priority;
+    }
+
+    public function close(): void
+    {
+        $this->status = "ferme";
     }
 }
