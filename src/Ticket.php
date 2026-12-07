@@ -7,13 +7,15 @@ class Ticket
     private string $description;
     private string $priority;
     private string $status;
+    private ?Utilisateur $creator;
 
     public function __construct(
         int $id,
         string $title,
         string $description,
         string $priority,
-        string $status
+        string $status,
+        ?Utilisateur $creator = null
     ) {
         $this->id = $id;
         $this->description = $description;
@@ -24,6 +26,7 @@ class Ticket
             throw new InvalidArgumentException("État invalide.");
         }
         $this->status = $status;
+        $this->creator = $creator;
     }
 
     public function getId(): int
@@ -52,6 +55,9 @@ class Ticket
         echo "Description : " . $this->description . "\n";
         echo "Priorité : " . $this->priority . "\n";
         echo "État : " . $this->status . "\n";
+        if ($this->creator !== null) {
+            echo "Créateur : " . $this->creator->getFullName() . "\n";
+        }
     }
 
     public function changeTitle(string $newTitle): void
