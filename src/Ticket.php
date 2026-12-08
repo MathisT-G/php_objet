@@ -4,7 +4,7 @@ require_once __DIR__ . "/Priority.php";
 
 class Ticket
 {
-    private int $id;
+    private readonly int $id;
     private string $title;
     private string $description;
     private Priority $priority;

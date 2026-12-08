@@ -9,8 +9,8 @@
 
 ```text
 Ticket                                 Utilisateur
-- id, title, description               + id, firstName, lastName, email
-- priority, status, creator            + getFullName()
+- id (readonly), title, description               + id, firstName, lastName, email
+- priority, status, creator, createdAt            + getFullName()
 + display(), changeTitle()
 + changePriority(), close()
 
