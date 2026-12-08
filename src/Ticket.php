@@ -1,11 +1,14 @@
 <?php
 
+require_once __DIR__ . "/Priority.php";
+
 class Ticket
 {
     private int $id;
     private string $title;
     private string $description;
-    private string $priority;
+    private Priority $priority;
+    private DateTimeImmutable $createdAt;
     private string $status;
     private ?Utilisateur $creator;
 
@@ -13,7 +16,7 @@ class Ticket
         int $id,
         string $title,
         string $description,
-        string $priority,
+        Priority $priority,
         string $status,
         ?Utilisateur $creator = null
     ) {
@@ -27,6 +30,7 @@ class Ticket
         }
         $this->status = $status;
         $this->creator = $creator;
+        $this->createdAt = new DateTimeImmutable();
     }
 
     public function getId(): int
@@ -39,7 +43,7 @@ class Ticket
         return $this->title;
     }
 
-    public function getPriority(): string
+    public function getPriority(): Priority
     {
         return $this->priority;
     }
@@ -49,12 +53,23 @@ class Ticket
         return $this->status;
     }
 
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function getFormattedCreationDate(): string
+    {
+        return $this->createdAt->format("d/m/Y H:i");
+    }
+
     public function display(): void
     {
         echo "Ticket n°" . $this->id . " : " . $this->title . "\n";
         echo "Description : " . $this->description . "\n";
-        echo "Priorité : " . $this->priority . "\n";
+        echo "Priorité : " . $this->priority->getValue() . "\n";
         echo "État : " . $this->status . "\n";
+        echo "Créé le : " . $this->getFormattedCreationDate() . "\n";
         if ($this->creator !== null) {
             echo "Créateur : " . $this->creator->getFullName() . "\n";
         }
@@ -68,11 +83,8 @@ class Ticket
         $this->title = $newTitle;
     }
 
-    public function changePriority(string $priority): void
+    public function changePriority(Priority $priority): void
     {
-        if (!in_array($priority, ["basse", "normale", "haute", "critique"], true)) {
-            throw new InvalidArgumentException("Priorité invalide.");
-        }
         $this->priority = $priority;
     }
 
