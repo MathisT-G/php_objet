@@ -38,6 +38,11 @@ class Ticket
         return $this->id;
     }
 
+    public function getCreator(): ?Utilisateur
+    {
+        return $this->creator;
+    }
+
     public function getTitle(): string
     {
         return $this->title;
