@@ -11,6 +11,7 @@ class Ticket
     private DateTimeImmutable $createdAt;
     private string $status;
     private ?Utilisateur $creator;
+    private ?Utilisateur $assignedTechnician = null;
 
     public function __construct(
         int $id,
@@ -41,6 +42,21 @@ class Ticket
     public function getCreator(): ?Utilisateur
     {
         return $this->creator;
+    }
+
+    public function assignTo(Utilisateur $technician): void
+    {
+        $this->assignedTechnician = $technician;
+    }
+
+    public function getAssignedTechnician(): ?Utilisateur
+    {
+        return $this->assignedTechnician;
+    }
+
+    public function unassign(): void
+    {
+        $this->assignedTechnician = null;
     }
 
     public function getTitle(): string

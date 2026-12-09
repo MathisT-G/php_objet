@@ -13,3 +13,15 @@ $otherTicket = new Ticket(2, 'Imprimante', 'Aucun document ne sort', $priority, 
 assert($otherTicket->getCreator() === null);
 
 echo "Test du créateur réussi.\n";
+
+$technician = new Utilisateur(2, 'Karim', 'Dupont', 'karim@example.test');
+assert($ticket->getAssignedTechnician() === null);
+
+$ticket->assignTo($technician);
+assert($ticket->getAssignedTechnician() === $technician);
+assert($otherTicket->getAssignedTechnician() === null);
+
+$ticket->unassign();
+assert($ticket->getAssignedTechnician() === null);
+
+echo "Test de l’affectation réussi.\n";
