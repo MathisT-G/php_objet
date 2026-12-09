@@ -12,6 +12,7 @@ class Ticket
     private string $status;
     private ?Utilisateur $creator;
     private ?Utilisateur $assignedTechnician = null;
+    private array $comments = [];
 
     public function __construct(
         int $id,
@@ -57,6 +58,16 @@ class Ticket
     public function unassign(): void
     {
         $this->assignedTechnician = null;
+    }
+
+    public function addComment(Comment $comment): void
+    {
+        $this->comments[] = $comment;
+    }
+
+    public function getComments(): array
+    {
+        return $this->comments;
     }
 
     public function getTitle(): string

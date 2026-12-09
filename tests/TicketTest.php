@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../src/Utilisateur.php';
 require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../src/Entity/Comment.php';
 
 $user = new Utilisateur(1, 'Alice', 'Martin', 'alice@example.test');
 $priority = new Priority('normale');
@@ -25,3 +26,17 @@ $ticket->unassign();
 assert($ticket->getAssignedTechnician() === null);
 
 echo "Test de l’affectation réussi.\n";
+
+assert($ticket->getComments() === []);
+
+$firstComment = new Comment('La connexion est coupée depuis ce matin.');
+$secondComment = new Comment('Je vérifie le routeur.');
+$ticket->addComment($firstComment);
+$ticket->addComment($secondComment);
+
+$comments = $ticket->getComments();
+assert(count($comments) === 2);
+assert($comments === [$firstComment, $secondComment]);
+assert($otherTicket->getComments() === []);
+
+echo "Test des commentaires réussi.\n";
