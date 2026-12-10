@@ -10,3 +10,9 @@ $ticket->addComment($comment);
 
 displayNotification($ticket);
 displayNotification($comment);
+
+echo PHP_EOL . 'Notifications de la collection :' . PHP_EOL;
+$items = [$ticket, $comment];
+foreach ($items as $item) {
+    displayNotification($item);
+}
