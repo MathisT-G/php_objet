@@ -1,11 +1,30 @@
-# helpdesk - jour 1
+# helpdesk - jour 2
 
-Ce projet sert à gérer des tickets informatiques dans le terminal. On peut créer un ticket, modifier son titre ou sa priorité, puis le fermer quand le problème est réglé. Chaque ticket a une date de création automatique et un identifiant qui ne change pas.
+Helpdesk est un projet de gestion de tickets informatiques dans le terminal, sans base de données. Le code a été testé avec PHP 8.4.27.
 
-Pour lancer le projet, il faut PHP 8.4. Depuis le dossier du projet, taper `php index.php`. Ça affiche trois tickets avant et après les modifications.
+Au jour 2, un ticket peut avoir un créateur, être affecté à un technicien et recevoir plusieurs commentaires. `Client` et `Technician` héritent de la classe abstraite `User`. Le ticket et le commentaire implémentent `NotifiableInterface`, donc une même fonction peut afficher leurs messages de notification.
+
+## lancement
+
+Depuis le dossier du projet :
+
+```sh
+php index.php
+php examples/demo_relations.php
+php examples/demo_inheritance.php
+php examples/demo_polymorphism.php
+```
 
 ## test du code
 
-`php tests/test-ticket.php` vérifie les modifications, la fermeture d’un ticket et le refus des valeurs invalides. Les fichiers `test-ticket-date.php`, `test-priority.php` et `test-ticket-id.php` dans le dossier `tests` vérifient les défis avancés.
+```sh
+php -d zend.assertions=1 -d assert.exception=1 tests/TicketTest.php
+php -d zend.assertions=1 -d assert.exception=1 tests/UserTest.php
+php -d zend.assertions=1 -d assert.exception=1 tests/NotificationTest.php
+```
 
-L’installation avec Homebrew prenait du temps, donc j’ai utilisé PHP 8.4.27 qui était déjà installé avec MAMP sur mon Mac.
+Les tests vérifient les relations, l’héritage et les notifications. Les tests du jour 1 restent dans `tests/`.
+
+Le point à gérer était de garder les scripts du jour 1 utilisables. Le créateur d’un ticket reste donc facultatif et l’ancien fichier `src/Ticket.php` charge la classe depuis `src/Entity/Ticket.php`. Les fichiers sont chargés avec `require_once`.
+
+Le [schéma des relations](docs/relations-objets.md) et le [bilan du jour 2](docs/bilan-jour-2.md) sont dans `docs/`.
