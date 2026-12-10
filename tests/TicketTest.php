@@ -29,8 +29,8 @@ echo "Test de l’affectation réussi.\n";
 
 assert($ticket->getComments() === []);
 
-$firstComment = new Comment('La connexion est coupée depuis ce matin.');
-$secondComment = new Comment('Je vérifie le routeur.');
+$firstComment = new Comment('La connexion est coupée depuis ce matin.', $ticket);
+$secondComment = new Comment('Je vérifie le routeur.', $ticket);
 $ticket->addComment($firstComment);
 $ticket->addComment($secondComment);
 

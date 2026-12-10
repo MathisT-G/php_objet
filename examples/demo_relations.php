@@ -10,8 +10,8 @@ $ticket = new Ticket(1, 'Panne réseau', 'Pas de connexion', new Priority('norma
 
 $ticket->assignTo($technician);
 
-$firstComment = new Comment('La connexion est coupée depuis ce matin.');
-$secondComment = new Comment('Je vérifie le routeur.');
+$firstComment = new Comment('La connexion est coupée depuis ce matin.', $ticket);
+$secondComment = new Comment('Je vérifie le routeur.', $ticket);
 $ticket->addComment($firstComment);
 $ticket->addComment($secondComment);
 
