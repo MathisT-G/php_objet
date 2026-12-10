@@ -11,8 +11,8 @@ class Ticket implements NotifiableInterface
     private Priority $priority;
     private DateTimeImmutable $createdAt;
     private string $status;
-    private ?Utilisateur $creator;
-    private ?Utilisateur $assignedTechnician = null;
+    private ?User $creator;
+    private ?Technician $assignedTechnician = null;
     private array $comments = [];
 
     public function __construct(
@@ -21,7 +21,7 @@ class Ticket implements NotifiableInterface
         string $description,
         Priority $priority,
         string $status,
-        ?Utilisateur $creator = null
+        ?User $creator = null
     ) {
         $this->id = $id;
         $this->description = $description;
@@ -41,17 +41,17 @@ class Ticket implements NotifiableInterface
         return $this->id;
     }
 
-    public function getCreator(): ?Utilisateur
+    public function getCreator(): ?User
     {
         return $this->creator;
     }
 
-    public function assignTo(Utilisateur $technician): void
+    public function assignTo(Technician $technician): void
     {
         $this->assignedTechnician = $technician;
     }
 
-    public function getAssignedTechnician(): ?Utilisateur
+    public function getAssignedTechnician(): ?Technician
     {
         return $this->assignedTechnician;
     }
@@ -110,7 +110,7 @@ class Ticket implements NotifiableInterface
         echo "État : " . $this->status . "\n";
         echo "Créé le : " . $this->getFormattedCreationDate() . "\n";
         if ($this->creator !== null) {
-            echo "Créateur : " . $this->creator->getFullName() . "\n";
+            echo "Créateur : " . $this->creator->getDisplayName() . "\n";
         }
     }
 

@@ -1,11 +1,12 @@
 <?php
 
-require_once __DIR__ . '/../src/Utilisateur.php';
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../src/Entity/Client.php';
+require_once __DIR__ . '/../src/Entity/Technician.php';
+require_once __DIR__ . '/../src/Entity/Ticket.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 
-$user = new Utilisateur(1, 'Alice', 'Martin', 'alice@example.test');
-$technician = new Utilisateur(2, 'Karim', 'Dupont', 'karim@example.test');
+$user = new Client(1, 'Alice Martin', 'alice@example.test');
+$technician = new Technician(2, 'Karim Dupont', 'karim@example.test', 'Réseau');
 $ticket = new Ticket(1, 'Panne réseau', 'Pas de connexion', new Priority('normale'), 'ouvert', $user);
 
 $ticket->assignTo($technician);
@@ -16,7 +17,7 @@ $ticket->addComment($firstComment);
 $ticket->addComment($secondComment);
 
 $ticket->display();
-echo 'Technicien : ' . $ticket->getAssignedTechnician()->getFullName() . PHP_EOL;
+echo 'Technicien : ' . $ticket->getAssignedTechnician()->getDisplayName() . PHP_EOL;
 
 echo 'Commentaires :' . PHP_EOL;
 foreach ($ticket->getComments() as $comment) {

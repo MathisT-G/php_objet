@@ -1,10 +1,11 @@
 <?php
 
-require_once __DIR__ . '/../src/Utilisateur.php';
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../src/Entity/Client.php';
+require_once __DIR__ . '/../src/Entity/Technician.php';
+require_once __DIR__ . '/../src/Entity/Ticket.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 
-$user = new Utilisateur(1, 'Alice', 'Martin', 'alice@example.test');
+$user = new Client(1, 'Alice Martin', 'alice@example.test');
 $priority = new Priority('normale');
 
 $ticket = new Ticket(1, 'Panne réseau', 'Pas de connexion', $priority, 'ouvert', $user);
@@ -15,7 +16,7 @@ assert($otherTicket->getCreator() === null);
 
 echo "Test du créateur réussi.\n";
 
-$technician = new Utilisateur(2, 'Karim', 'Dupont', 'karim@example.test');
+$technician = new Technician(2, 'Karim Dupont', 'karim@example.test', 'Réseau');
 assert($ticket->getAssignedTechnician() === null);
 
 $ticket->assignTo($technician);
